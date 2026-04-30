@@ -1,25 +1,26 @@
 package com.example.viewmodeldemo
 
 import android.util.Log
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import kotlin.random.Random
 
 class ViewModelClass : ViewModel(){
 
- private var MyRandomNum : String?=null
+ private var _myRandomNum= MutableLiveData<String>()
 
-    fun getNum(): String?{
-        Log.d("ViewModel","Get Number")
-        if(MyRandomNum == null){
-            createNum()
-        }
-       return MyRandomNum
-    }
+    //External "Get" logic: Public Read-only livedata
+    val myRandomNum: LiveData<String> get() = _myRandomNum
+
+
 
     fun createNum(){
         Log.d("ViewModel","Create new number")
-        val random = Random.nextInt(1,10)
-        MyRandomNum ="Number is $random"
+        val random = Random.nextInt(1,100)
+
+        // This is the "SETTER" in LiveData
+        _myRandomNum.value = "$random"
 
         }
     }

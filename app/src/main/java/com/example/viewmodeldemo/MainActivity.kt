@@ -1,6 +1,7 @@
 package com.example.viewmodeldemo
 
 import android.os.Bundle
+import android.widget.Button
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -8,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.observe
 
 class MainActivity : AppCompatActivity() {
 
@@ -19,12 +21,18 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         val mytext = findViewById<TextView>(R.id.tvnumber)
+        val btngenerate = findViewById<Button>(R.id.mybtn)
 
-        //val  myViewModel = ViewModelProvider(this).get(ViewModelClass::class.java)
-        mytext.text = myViewModel.getNum()
 
-      //  val mydata= ViewModelClass()
-       // mytext.text=mydata.getNum()
+        myViewModel.myRandomNum.observe(this){ number ->
+         mytext.text = number
+            }
+
+
+        //button action
+        btngenerate.setOnClickListener{
+          myViewModel.createNum()
+        }
 
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
